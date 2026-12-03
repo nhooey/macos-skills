@@ -5,20 +5,20 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     systems.url = "github:nix-systems/default";
 
-    # The builder lib. agent-skill-flake carries zero skill inputs, so it does
+    # The builder lib. agent-skills-nix carries zero skill inputs, so it does
     # not drag the skill mesh into this sub-flake's lock — only the skill
     # source below does.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # skillspkgs' per-family combinations, surfaced through its own subdir
-    # flake. It follows the parent `nixpkgs` but NOT `agent-skill-flake`, so
+    # agent-skills-nixpkgs' per-family combinations, surfaced through its own subdir
+    # flake. It follows the parent `nixpkgs` but NOT `agent-skills-nix`, so
     # its sources keep their own (compatible) builder; `mkDevshellSkillsFlake`
-    # still runs from this flake's `agent-skill-flake.lib`.
-    skillspkgs-combinations = {
-      url = "github:nhooey/skillspkgs?dir=sources/combinations";
+    # still runs from this flake's `agent-skills-nix.lib`.
+    agent-skills-nixpkgs-combinations = {
+      url = "github:nhooey/agent-skills-nixpkgs?dir=sources/combinations";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -28,10 +28,10 @@
   outputs =
     {
       nixpkgs,
-      agent-skill-flake,
+      agent-skills-nix,
       ...
     }@inputs:
-    agent-skill-flake.lib.mkDevshellSkillsFlake {
+    agent-skills-nix.lib.mkDevshellSkillsFlake {
       inherit nixpkgs;
       systems = import inputs.systems;
       name = "macos-skills-devshell";
@@ -43,7 +43,7 @@
         # The skill-collections family's combination: the base set plus
         # skill authoring. No additions: this repository's scripts are shell,
         # which the base set already covers.
-        { source = inputs.skillspkgs-combinations.combinations.skill-collections; }
+        { source = inputs.agent-skills-nixpkgs-combinations.combinations.skill-collections; }
       ];
     };
 }

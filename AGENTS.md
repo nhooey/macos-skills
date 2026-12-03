@@ -1,6 +1,6 @@
 # macos-skills
 
-Coding-agent skills for macOS, packaged as a Nix flake. Each skill is a directory under `skills/` with a `SKILL.md`, built by agent-skill-flake; the bats suites for the skills' scripts and `scripts/macos-skills` live in `tests/`.
+Coding-agent skills for macOS, packaged as a Nix flake. Each skill is a directory under `skills/` with a `SKILL.md`, built by agent-skills-nix; the bats suites for the skills' scripts and `scripts/macos-skills` live in `tests/`.
 
 ## Build and test
 
