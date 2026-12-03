@@ -8,7 +8,7 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    # Declared explicitly even though `agent-skill-flake` already pulls in
+    # Declared explicitly even though `agent-skills-nix` already pulls in
     # `treefmt-nix` transitively: this flake owns its formatter toolchain. The
     # input below `follows` it so the whole tree resolves to one version.
     treefmt-nix = {
@@ -20,8 +20,8 @@
     # `flakeModules.devshellSkills` module for the dev shell. It carries no
     # skill inputs; the dev shell's skills live in the `skills-devshell/`
     # sub-flake and are invoked at runtime.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
@@ -33,13 +33,13 @@
     {
       nixpkgs,
       flake-parts,
-      agent-skill-flake,
+      agent-skills-nix,
       ...
     }@inputs:
     let
       # Every skill under ./skills as a package, plus the aggregate and the
       # install/preview apps.
-      base = agent-skill-flake.lib.mkAllSkillsFlake {
+      base = agent-skills-nix.lib.mkAllSkillsFlake {
         inherit nixpkgs;
         source = import ./source.nix;
         skillsDir = ./skills;
@@ -48,18 +48,18 @@
         # names only, so a skill's README.md stays in the repo.
         extraFiles = [ "[a-z]*.md" ];
         # Owner+topic, so the aggregate's key can't collide with other repos
-        # merged into skillspkgs / nur-packages.
+        # merged into agent-skills-nixpkgs / nur-packages.
         name = "agent-skills-nhooey-macos-all";
       };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
       imports = [
-        inputs.agent-skill-flake.flakeModules.devshellSkills
+        inputs.agent-skills-nix.flakeModules.devshellSkills
         inputs.treefmt-nix.flakeModule
       ];
 
-      agent-skill-flake.devshellSkills = {
+      agent-skills-nix.devshellSkills = {
         name = "macos-skills";
         motd = ''
           {bold}{14}🚀 Entering macos-skills dev shell{reset}

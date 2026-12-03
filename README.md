@@ -6,7 +6,7 @@ Each skill is a self-contained directory under [`skills/`](skills/) with a
 `SKILL.md` (frontmatter + instructions) that an agent loads on demand. The flake
 builds every skill into an installable package and exposes apps that reconcile
 an agent's skill directory to exactly the set this flake declares. Skills are
-built by [`agent-skill-flake`](https://github.com/nhooey/agent-skill-flake).
+built by [`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
 
 ## Skills
 
