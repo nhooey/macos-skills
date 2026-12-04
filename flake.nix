@@ -27,6 +27,14 @@
         treefmt-nix.follows = "treefmt-nix";
       };
     };
+    document-skills = {
+      url = "github:nhooey/document-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
+      };
+    };
   };
 
   outputs =
@@ -127,6 +135,10 @@
               "*.yaml"
               "*.yml"
             ];
+            settings.formatter.markdown-sentence-per-line = {
+              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
+              includes = [ "*.md" ];
+            };
           };
         };
     };
