@@ -6,7 +6,7 @@
 # mds-pid, and log (what sudo, kill and mdimport did).
 
 setup() {
-  SCRIPT="$BATS_TEST_DIRNAME/../skills/macos-spotlight-repair/scripts/spotlight-repair"
+  SCRIPT="$BATS_TEST_DIRNAME/../skills/macos-maintenance/scripts/spotlight-repair"
   STUB=$(mktemp -d)
   APPS="$STUB/Applications"
   mkdir -p "$APPS/One.app" "$APPS/Two.app"

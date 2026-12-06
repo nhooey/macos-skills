@@ -1,5 +1,5 @@
 {
-  description = "macos-skills: Coding-agent skills for macOS as a Nix flake";
+  description = "macos-skills: Coding-agent skills for macOS (disk space, Trash deletes, Spotlight repair, unified log triage) as a Nix flake";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -52,6 +52,12 @@
         source = import ./source.nix;
         skillsDir = ./skills;
         packagePrefix = "agent-skill-";
+        # Ship harness-specific notes and tiered worked examples beside SKILL.md,
+        # references/, and scripts/.
+        extraDirs = [
+          "harness"
+          "model-tiers"
+        ];
         # Ship the reference pages a SKILL.md links beside it. Lower-case
         # names only, so a skill's README.md stays in the repo.
         extraFiles = [ "[a-z]*.md" ];
