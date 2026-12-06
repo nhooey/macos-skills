@@ -8,12 +8,21 @@ Skills are built by [`agent-skills-nix`](https://github.com/nhooey/agent-skills-
 
 ## Skills
 
-| Skill                                                                                              | What it does                                                                                                                                                                                       |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`macos-disk-space`](skills/macos-disk-space/SKILL.md)                                             | Finds what fills the disk and frees it biggest safe win first, with a reference per category: browsers, programming, Nix. Measures gains with `df`, since `du` overstates APFS clones.             |
-| [`macos-hygiene-trash-for-ad-hoc-deletes`](skills/macos-hygiene-trash-for-ad-hoc-deletes/SKILL.md) | Moves the files an agent deletes itself on macOS to the Trash with `/usr/bin/trash`, after listing each path; `rm` only to reclaim space or for throwaway paths, never `trash` in repository code. |
-| [`macos-spotlight-repair`](skills/macos-spotlight-repair/SKILL.md)                                 | Finds why Spotlight misses an app and repairs the Data volume's index mildest step first: restart `mds`, re-import, rebuild. Ships `scripts/spotlight-repair`.                                     |
-| [`macos-unified-log-triage`](skills/macos-unified-log-triage/SKILL.md)                             | Reads the unified log, crash reports and launchd jobs for real problems: `/usr/bin/log`, not zsh's `log` builtin, empty results proved, counts by process, routine noise set aside.                |
+| Skill                                                    | What it does                                                                                                                                                                                                                                    |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`macos-maintenance`](skills/macos-maintenance/SKILL.md) | Router for macOS maintenance with topic references: disk space and APFS clone sizing (browsers, programming, Nix), ad-hoc `/usr/bin/trash` deletes, Spotlight Data-volume index repair (`scripts/spotlight-repair`), and `/usr/bin/log` triage. |
+
+Topic references under [`skills/macos-maintenance/references/`](skills/macos-maintenance/references/):
+
+- [`disk-space.md`](skills/macos-maintenance/references/disk-space.md): measures free space on `/System/Volumes/Data` with `df` (since `du` overstates APFS clones), discovers moving cache paths, and links category guides for [browsers](skills/macos-maintenance/references/disk-space-browsers.md), [programming](skills/macos-maintenance/references/disk-space-programming.md), and [Nix](skills/macos-maintenance/references/disk-space-nix.md).
+- [`trash.md`](skills/macos-maintenance/references/trash.md): moves ad-hoc agent deletes outside repository code to the Trash with `/usr/bin/trash --verbose --stopOnError`, reserving `rm` for space reclamation and scratch directories and keeping committed scripts portable.
+- [`spotlight-repair.md`](skills/macos-maintenance/references/spotlight-repair.md): diagnoses why Spotlight misses apps on `/System/Volumes/Data` and repairs the index mildest step first (restart `mds` by PID, re-import, rebuild) with `scripts/spotlight-repair`.
+- [`unified-log-triage.md`](skills/macos-maintenance/references/unified-log-triage.md): triages unified logs, crash reports, and launchd jobs using `/usr/bin/log` (avoiding zsh's `log` builtin), proves queries before trusting empty output, counts by process, and separates routine Apple daemon noise from real faults.
+
+Optional companion files:
+
+- [`harness/claude-code.md`](skills/macos-maintenance/harness/claude-code.md): Claude Code path variables, preferences expansion, safety-hook handoff, and Chrome automation notes.
+- [`model-tiers/standard.md`](skills/macos-maintenance/model-tiers/standard.md): step-by-step worked command examples for standard-tier models.
 
 ## Install
 
@@ -44,10 +53,7 @@ nix run github:nhooey/macos-skills#purge
 Package outputs:
 
 - `agent-skills-nhooey-macos-all`: the aggregate of every skill (also `default`)
-- `agent-skill-nhooey-macos-disk-space`
-- `agent-skill-nhooey-macos-hygiene-trash-for-ad-hoc-deletes`
-- `agent-skill-nhooey-macos-spotlight-repair`
-- `agent-skill-nhooey-macos-unified-log-triage`
+- `agent-skill-nhooey-macos-maintenance`
 
 ## Development
 
