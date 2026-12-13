@@ -16,16 +16,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # The builder library, not a skill: it turns skill directories into
-    # installable flakes, aggregates them, and exports the
-    # `flakeModules.devshellSkills` module for the dev shell. It carries no
-    # skill inputs; the dev shell's skills live in the `skills-devshell/`
-    # sub-flake and are invoked at runtime.
+    # installable flakes and aggregates them. It carries no skill inputs.
     agent-skills-nix = {
       url = "github:nhooey/agent-skills-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
       };
+    };
+    devshell = {
+      url = "github:numtide/devshell";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     document-skills = {
       url = "github:nhooey/document-skills";
@@ -69,17 +70,10 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
       imports = [
-        inputs.agent-skills-nix.flakeModules.devshellSkills
+        inputs.devshell.flakeModule
         inputs.treefmt-nix.flakeModule
       ];
 
-      agent-skills-nix.devshellSkills = {
-        name = "macos-skills";
-        motd = ''
-          {bold}{14}🚀 Entering macos-skills dev shell{reset}
-          Run {bold}menu{reset} to list available commands.
-        '';
-      };
       perSystem =
         { pkgs, system, ... }:
         let
@@ -104,13 +98,20 @@
 
           apps = base.apps.${system};
 
-          devshells.default.commands = [
-            {
-              category = "dev";
-              package = macos-skills;
-              help = "Lint the skills' scripts with shellcheck and run the bats suites (lint | test | all)";
-            }
-          ];
+          devshells.default = {
+            name = "macos-skills";
+            motd = ''
+              {bold}{14}🚀 Entering macos-skills dev shell{reset}
+              Run {bold}menu{reset} to list available commands.
+            '';
+            commands = [
+              {
+                category = "dev";
+                package = macos-skills;
+                help = "Lint the skills' scripts with shellcheck and run the bats suites (lint | test | all)";
+              }
+            ];
+          };
 
           # The skills' scripts and scripts/: shellcheck, and the bats suites
           # under tests/, which stub the macOS commands so they run on any
