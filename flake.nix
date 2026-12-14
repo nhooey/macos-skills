@@ -131,17 +131,15 @@
                 touch $out
               '';
 
-          # `nix fmt` runs nixfmt over `.nix` and prettier over `.md` / `.yaml`;
-          # `nix flake check` fails on any unformatted file.
+          # `nix fmt` runs nixfmt over `.nix`, yamlfmt over `.yaml` / `.yml`,
+          # and markdown-sentence-per-line over `.md`; `nix flake check` fails
+          # on any unformatted file.
           treefmt = {
             projectRootFile = "flake.nix";
-            programs.nixfmt.enable = true;
-            programs.prettier.enable = true;
-            settings.formatter.prettier.includes = [
-              "*.md"
-              "*.yaml"
-              "*.yml"
-            ];
+            programs = {
+              nixfmt.enable = true;
+              yamlfmt.enable = true;
+            };
             settings.formatter.markdown-sentence-per-line = {
               command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
               includes = [ "*.md" ];
