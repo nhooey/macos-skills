@@ -1,12 +1,23 @@
 # Programming
 
+## Fast directory scanning
+
+- Prefer `dua` over `du -sh` for fast directory breakdown on macOS APFS.
+- Still use `df -k /System/Volumes/Data` before and after deletion as the ground truth for space reclaimed on APFS clones.
+
 ## Rust `target/` folders
 
 Build artifacts inside each repo (often 1 to 40G per repo) are rebuilt by the next `cargo build`.
 
 - Find candidates: `find <code roots> -maxdepth 5 -type d -name target -prune`, keeping only directories with a sibling `Cargo.toml`.
+- Include sibling `*.worktrees/` directories and coding-agent worktree roots (such as `~/.gemini/antigravity-cli/worktrees`) alongside normal code roots when scanning.
 - Check idleness with `stat -f '%Sm' -t '%Y-%m-%d' <repo>/target/debug`.
 - Skip repos with an active `cargo` or `rustc` process, or repos built by a running service or agent session.
+
+## Coding-agent transcripts and logs
+
+- Check coding-agent transcript and log directories (such as `~/.gemini/antigravity-cli/` and `~/.local/share/claude-transcripts-archive/`) during home-directory triage.
+- Ask before deleting session history, logs, or archived transcripts.
 
 ## JetBrains IDEs
 
