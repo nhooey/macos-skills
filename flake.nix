@@ -131,12 +131,17 @@
                 touch $out
               '';
 
-          # `nix fmt` runs nixfmt over `.nix`, yamlfmt over `.yaml` / `.yml`,
-          # and markdown-sentence-per-line over `.md`; `nix flake check` fails
-          # on any unformatted file.
+          # `nix fmt` runs nixfmt and nixf-diagnose over `.nix`, yamlfmt over
+          # `.yaml` / `.yml`, and markdown-sentence-per-line over `.md`;
+          # `nix flake check` fails on any unformatted or diagnosed file.
           treefmt = {
             projectRootFile = "flake.nix";
             programs = {
+              nixf-diagnose = {
+                enable = true;
+                autoFix = false;
+                ignore = [ "sema-primop-removed-prefix" ];
+              };
               nixfmt.enable = true;
               yamlfmt.enable = true;
             };
