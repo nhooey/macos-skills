@@ -28,8 +28,8 @@
       ...
     }@inputs:
     let
-      # Every skill under ./skills as a package, plus the aggregate and the
-      # install/preview apps.
+      # The skills this repo outputs: every skill under ./skills built into
+      # per-skill packages, plus the aggregate.
       base = agent-skills-nix.lib.mkAllSkillsFlake {
         inherit nixpkgs;
         source = import ./source.nix;
@@ -72,8 +72,6 @@
         { system, ... }:
         {
           packages = base.packages.${system};
-
-          apps = base.apps.${system};
         };
     };
 }
